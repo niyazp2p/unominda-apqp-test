@@ -6,7 +6,7 @@ import axios, {
 import type { TokenResponse } from "@/types/auth";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://unominda-apqp-api.onrender.com";
+  process.env.NEXT_PUBLIC_API_URL || "https://unominda-apqp-api.onrender.com/api/v1";
 
 export const TOKEN_STORAGE_KEYS = {
   ACCESS: "um_apqp_access_token",
