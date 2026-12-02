@@ -1,3 +1,6 @@
+import type { PermissionCode } from "@/lib/rbac";
+export type { PermissionCode };
+
 export interface LoginRequest {
   identifier: string; // Employee ID (e.g., UM0001 / UM1003) or corporate email
   password: string;
@@ -46,17 +49,3 @@ export type SystemRole =
   | "MANAGEMENT";
 
 export type PlantCode = "ALL" | "BWL" | "GUJ" | "SUK" | "MANESAR";
-
-export type PermissionCode =
-  | "users:read"
-  | "users:manage"
-  | "roles:manage"
-  | "teams:manage"
-  | "project:create"
-  | "project:read"
-  | "dmp:write"
-  | "checklist:review"
-  | "gate:approve_admin1"
-  | "gate:approve_admin2"
-  | "dashboard:view"
-  | (string & {});

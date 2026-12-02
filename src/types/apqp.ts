@@ -427,3 +427,48 @@ export interface GateTransitionLogOut {
   ip_address: string | null;
   created_at: string;
 }
+
+export interface ProjectCreateRequest {
+  project_code?: string | null;
+  development_type: "FMS" | "BTP" | string;
+  customer_name: string;
+  model_name: string;
+  customer_part_numbers: string[];
+  customer_product_names: string[];
+  minda_product_names: string[];
+  umkl_code?: string | null;
+  plant_location: string;
+  category: "A1" | "G3" | "AS" | string;
+  mds_release_status: "RELEASED" | "RE_CHECK" | "NOT_RELEASED" | string;
+  mds_release_date?: string | null;
+  microplan_release_date?: string | null;
+  responsible_dsn_id: string;
+  team_id?: string | null;
+}
+
+export interface ProjectUpdateRequest {
+  development_type?: "FMS" | "BTP" | string;
+  customer_name?: string;
+  model_name?: string;
+  customer_part_numbers?: string[];
+  customer_product_names?: string[];
+  minda_product_names?: string[];
+  umkl_code?: string | null;
+  category?: "A1" | "G3" | "AS" | string;
+  mds_release_status?: "RELEASED" | "RE_CHECK" | "NOT_RELEASED" | string;
+  mds_release_date?: string | null;
+  microplan_release_date?: string | null;
+  responsible_dsn_id?: string;
+  team_id?: string | null;
+}
+
+export interface DMPExcelImportResponse {
+  dry_run: boolean;
+  project_id: string | null;
+  project_code: string | null;
+  activities_parsed: number;
+  activities_matched_to_template: number;
+  milestones_matched: number;
+  extracted_part_numbers: string[];
+  warnings: string[];
+}
