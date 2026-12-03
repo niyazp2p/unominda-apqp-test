@@ -127,8 +127,6 @@ export function ActivityEditDrawer({
         if (statusOverride === "POSTPONED") {
           payload.status = "POSTPONED";
         }
-      } else if (canEditPlan) {
-        payload.remarks = remarks.trim() || null;
       }
 
       await apiClient.patch(`/dmp/activities/${activity.id}`, payload);
@@ -463,11 +461,15 @@ export function ActivityEditDrawer({
             </label>
             <textarea
               rows={2}
-              disabled={!canSaveAnything}
+              disabled={!canEditExecution}
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              placeholder="e.g. Completed per MSIL SOR Rev B..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2.5 outline-none focus:border-[#0095D9] disabled:bg-slate-100"
+              placeholder={
+                canEditExecution
+                  ? "e.g. Completed per MSIL SOR Rev B..."
+                  : "Unlocks after DMP baseline approval..."
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2.5 outline-none focus:border-[#0095D9] disabled:bg-slate-100 disabled:text-slate-400"
             />
           </div>
 
